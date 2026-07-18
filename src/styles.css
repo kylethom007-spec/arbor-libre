@@ -156,6 +156,8 @@ label + label { margin-top: 14px; }
 .empty-panel strong { color: #26362b; }
 
 .inline-form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; margin-top: 14px; }.inline-form label { margin: 0; }
+.inventory-delete { display: grid; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.inventory-delete small { color: var(--muted); }
 .privacy-card { color: #dfece1; background: var(--forest); }.privacy-card h2 { color: white; }.privacy-card ul { padding-left: 22px; line-height: 1.8; }
 .version-line { color: var(--muted); text-align: center; font-size: .82rem; }
 .danger-zone { margin-top: 34px; padding: 18px; border: 2px solid #d6a6a0; border-radius: 18px; background: #fff8f6; }

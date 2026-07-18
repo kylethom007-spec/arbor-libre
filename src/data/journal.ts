@@ -1,4 +1,4 @@
-import { db, setCurrentSiteId } from './db';
+import { CURRENT_SITE_KEY, db, setCurrentSiteId } from './db';
 import { createId } from '../lib/ids';
 import type {
   AddObservationInput,
@@ -22,6 +22,49 @@ export async function createSite(name: string): Promise<Site> {
   await db.sites.add(site);
   await setCurrentSiteId(site.id);
   return site;
+}
+
+/**
+ * Permanently remove one inventory and every record that belongs to it.
+ *
+ * WHY TRANSACTION: An inventory owns trees, observations, photographs, and
+ * unfinished drafts. Deleting only the inventory row would strand invisible
+ * data in IndexedDB. The active-inventory setting changes in the same commit,
+ * so every screen immediately has a valid replacement inventory.
+ *
+ * WHY KEEP ONE: The rest of the app deliberately assumes there is always one
+ * usable inventory. Requiring the user to create another before deleting the
+ * last one keeps that contract simple and prevents an empty/broken shell.
+ */
+export async function deleteSite(siteId: string): Promise<Site> {
+  return db.transaction(
+    'rw',
+    [db.sites, db.trees, db.observations, db.photos, db.drafts, db.settings],
+    async () => {
+      const site = await db.sites.get(siteId);
+      if (!site) throw new Error('That inventory no longer exists.');
+
+      const allSites = await db.sites.orderBy('createdAt').toArray();
+      const replacement = allSites.find((candidate) => candidate.id !== siteId);
+      if (!replacement) {
+        throw new Error('Create another inventory before deleting the last one.');
+      }
+
+      const trees = await db.trees.where('siteId').equals(siteId).toArray();
+      const treeIds = trees.map((tree) => tree.id);
+
+      // Photos do not duplicate siteId, so remove them by the owning tree IDs.
+      // Guard anyOf([]): an empty key list is not a useful IndexedDB query.
+      if (treeIds.length) await db.photos.where('treeId').anyOf(treeIds).delete();
+      await db.observations.where('siteId').equals(siteId).delete();
+      await db.drafts.where('siteId').equals(siteId).delete();
+      await db.trees.where('siteId').equals(siteId).delete();
+      await db.sites.delete(siteId);
+      await db.settings.put({ key: CURRENT_SITE_KEY, value: replacement.id });
+
+      return replacement;
+    },
+  );
 }
 
 export async function saveDraft(draft: TreeDraft): Promise<void> {

@@ -47,7 +47,10 @@ export class CanopyDatabase extends Dexie {
 
 export const db = new CanopyDatabase();
 
-const CURRENT_SITE_KEY = 'current-site-id';
+// Exported for the inventory-delete transaction. Keeping the selected-site
+// pointer in the same transaction as the deletion prevents Settings from ever
+// pointing at an inventory that no longer exists.
+export const CURRENT_SITE_KEY = 'current-site-id';
 const LAST_BACKUP_KEY = 'last-backup-at';
 
 /** Ensure first launch has one usable site instead of presenting setup friction. */

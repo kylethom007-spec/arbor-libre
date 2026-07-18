@@ -6,7 +6,7 @@
  * field connection is unavailable. It never reads, copies, or uploads tree data.
  */
 
-const CACHE_NAME = 'canopy-ledger-shell-v3';
+const CACHE_NAME = 'canopy-ledger-shell-v4';
 
 function scopedUrl(relativePath) {
   return new URL(relativePath, self.registration.scope).toString();

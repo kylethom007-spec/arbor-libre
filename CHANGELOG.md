@@ -1,5 +1,13 @@
 # Canopy Ledger changelog
 
+## 0.1.3 — 2026-07-18
+
+- Added safe deletion for duplicate or unwanted inventories in Settings.
+- Inventory deletion removes its trees, observations, photos, and unfinished
+  drafts together in one IndexedDB transaction.
+- Automatically selects a remaining inventory and prevents deletion of the
+  final inventory.
+
 ## 0.1.2 — 2026-07-17
 
 - Added permanent tree deletion behind an explicit second confirmation.

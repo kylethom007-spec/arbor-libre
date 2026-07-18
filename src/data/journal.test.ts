@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db, ensureDefaultSite } from './db';
-import { deleteTree, finalizeDraft, updateTreeIdentity } from './journal';
+import { createSite, deleteSite, deleteTree, finalizeDraft, updateTreeIdentity } from './journal';
 import { createId } from '../lib/ids';
 import type { TreeDraft } from '../types';
 
@@ -56,5 +56,32 @@ describe('living journal transactions', () => {
     await db.drafts.add(secondDraft);
     const secondTree = await finalizeDraft(secondDraft);
     expect(secondTree.displayNumber).toBe(2);
+  });
+
+  it('deletes an inventory and all owned data, then selects a remaining inventory', async () => {
+    const firstSite = await ensureDefaultSite();
+    const doomedSite = await createSite('Duplicate site');
+    const now = new Date().toISOString();
+    const draft: TreeDraft = {
+      id: createId(), siteId: doomedSite.id, condition: 'good', identificationStatus: 'unknown',
+      photos: [], createdAt: now, updatedAt: now,
+    };
+    await db.drafts.add(draft);
+    await finalizeDraft(draft);
+    // Leave a second unfinished entry behind to verify that drafts cascade too.
+    await db.drafts.add({ ...draft, id: createId() });
+
+    const replacement = await deleteSite(doomedSite.id);
+    expect(replacement.id).toBe(firstSite.id);
+    expect(await db.sites.get(doomedSite.id)).toBeUndefined();
+    expect(await db.trees.where('siteId').equals(doomedSite.id).count()).toBe(0);
+    expect(await db.observations.where('siteId').equals(doomedSite.id).count()).toBe(0);
+    expect(await db.drafts.where('siteId').equals(doomedSite.id).count()).toBe(0);
+  });
+
+  it('refuses to delete the final inventory', async () => {
+    const onlySite = await ensureDefaultSite();
+    await expect(deleteSite(onlySite.id)).rejects.toThrow('Create another inventory');
+    expect(await db.sites.get(onlySite.id)).toBeDefined();
   });
 });
