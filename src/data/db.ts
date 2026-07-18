@@ -70,7 +70,8 @@ export async function ensureDefaultSite(): Promise<Site> {
 
     const now = new Date().toISOString();
     const site: Site = {
-      id: createId(), name: 'My Trees', createdAt: now, updatedAt: now,
+      id: createId(), name: 'My Trees', nextDisplayNumber: 1,
+      createdAt: now, updatedAt: now,
     };
     await db.sites.add(site);
     await db.settings.put({ key: CURRENT_SITE_KEY, value: site.id });

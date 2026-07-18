@@ -34,6 +34,8 @@ export type PhotoType = 'whole' | 'leaf' | 'bark' | 'fruit-flower' | 'problem' |
 export interface Site {
   id: string;
   name: string;
+  /** Never move backward; prevents a deleted friendly number being reused. */
+  nextDisplayNumber?: number;
   createdAt: string;
   updatedAt: string;
 }

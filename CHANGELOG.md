@@ -1,5 +1,12 @@
 # Canopy Ledger changelog
 
+## 0.1.2 — 2026-07-17
+
+- Added permanent tree deletion behind an explicit second confirmation.
+- Delete now removes the tree, its complete observation history, and its photos
+  in one IndexedDB transaction.
+- Prevented deleted friendly tree numbers from being reused.
+
 ## 0.1.1 — 2026-07-17
 
 - Fixed Android camera activation by connecting visible labels directly to

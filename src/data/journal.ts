@@ -15,7 +15,10 @@ export async function createSite(name: string): Promise<Site> {
   if (!cleanName) throw new Error('A site needs a name.');
 
   const now = new Date().toISOString();
-  const site: Site = { id: createId(), name: cleanName, createdAt: now, updatedAt: now };
+  const site: Site = {
+    id: createId(), name: cleanName, nextDisplayNumber: 1,
+    createdAt: now, updatedAt: now,
+  };
   await db.sites.add(site);
   await setCurrentSiteId(site.id);
   return site;
@@ -61,11 +64,15 @@ function permanentPhoto(
 export async function finalizeDraft(draft: TreeDraft): Promise<Tree> {
   return db.transaction(
     'rw',
-    [db.trees, db.observations, db.photos, db.drafts],
+    [db.sites, db.trees, db.observations, db.photos, db.drafts],
     async () => {
       const existingTrees = await db.trees.where('siteId').equals(draft.siteId).toArray();
-      const displayNumber =
-        existingTrees.reduce((largest, tree) => Math.max(largest, tree.displayNumber), 0) + 1;
+      const site = await db.sites.get(draft.siteId);
+      if (!site) throw new Error('The selected site no longer exists.');
+      const largestExisting = existingTrees.reduce(
+        (largest, tree) => Math.max(largest, tree.displayNumber), 0,
+      );
+      const displayNumber = Math.max(largestExisting + 1, site.nextDisplayNumber ?? 1);
 
       const now = new Date().toISOString();
       const treeId = createId();
@@ -106,12 +113,41 @@ export async function finalizeDraft(draft: TreeDraft): Promise<Tree> {
       };
 
       await db.trees.add(tree);
+      await db.sites.update(site.id, {
+        nextDisplayNumber: displayNumber + 1,
+        updatedAt: now,
+      });
       await db.observations.add(observation);
       if (photos.length) await db.photos.bulkAdd(photos);
       await db.drafts.delete(draft.id);
       return tree;
     },
   );
+}
+
+/**
+ * Permanently remove one tree and everything owned by it.
+ *
+ * WHY TRANSACTION: Tree, observations, and photos are one logical record. A
+ * partial delete would leave invisible photos consuming space or orphaned
+ * history. The site's number counter advances before deletion so "Tree 2"
+ * cannot later refer to a different physical tree.
+ */
+export async function deleteTree(treeId: string): Promise<void> {
+  await db.transaction('rw', [db.sites, db.trees, db.observations, db.photos], async () => {
+    const tree = await db.trees.get(treeId);
+    if (!tree) return;
+    const site = await db.sites.get(tree.siteId);
+    if (site) {
+      await db.sites.update(site.id, {
+        nextDisplayNumber: Math.max(site.nextDisplayNumber ?? 1, tree.displayNumber + 1),
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    await db.observations.where('treeId').equals(tree.id).delete();
+    await db.photos.where('treeId').equals(tree.id).delete();
+    await db.trees.delete(tree.id);
+  });
 }
 
 /** Add a dated observation and refresh only the tree's current summary fields. */

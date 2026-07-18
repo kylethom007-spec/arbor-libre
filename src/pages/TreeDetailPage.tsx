@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ConditionPicker } from '../components/ConditionPicker';
 import { PhotoInputs } from '../components/PhotoInputs';
 import { treeTitle } from '../components/TreeCard';
 import { db } from '../data/db';
-import { addObservation, updateTreeIdentity } from '../data/journal';
+import { addObservation, deleteTree, updateTreeIdentity } from '../data/journal';
 import { buildConsultationPrompt, copyText, type ConsultationPurpose } from '../lib/consultation';
 import { googleMapsSatelliteUrl, googleMapsSearchUrl, googleMapsWalkingDirectionsUrl } from '../lib/maps';
 import { processPhoto } from '../lib/images';
@@ -23,6 +23,7 @@ function formatWhen(iso: string): string {
 
 export function TreeDetailPage() {
   const { treeId } = useParams();
+  const navigate = useNavigate();
   // `undefined` means the live query is still loading; `null` means it finished
   // and the requested stable tree ID is not present on this device.
   const tree = useLiveQuery(
@@ -44,6 +45,7 @@ export function TreeDetailPage() {
   const [commonName, setCommonName] = useState('');
   const [scientificName, setScientificName] = useState('');
   const [consultation, setConsultation] = useState('');
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -115,6 +117,17 @@ export function TreeDetailPage() {
       setConsultation(''); setMessage('Consultation saved as a dated observation.');
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Consultation failed.'); }
     finally { setBusy(''); }
+  }
+
+  async function handleDelete(): Promise<void> {
+    setBusy('Deleting tree…'); setError('');
+    try {
+      await deleteTree(currentTree.id);
+      navigate('/', { replace: true });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'The tree could not be deleted.');
+      setBusy('');
+    }
   }
 
   return (
@@ -199,6 +212,27 @@ export function TreeDetailPage() {
           </article>
         ))}
       </div></section>
+
+      <section className="danger-zone">
+        <h2>Delete this record</h2>
+        <p>Removes this tree, its history, and its photographs from this device.</p>
+        {!confirmingDelete ? (
+          <button className="button button--danger-outline button--wide" type="button" onClick={() => setConfirmingDelete(true)}>
+            Delete tree…
+          </button>
+        ) : (
+          <div className="delete-confirmation" role="alert">
+            <strong>Permanently delete Tree {tree.displayNumber}?</strong>
+            <p>This cannot be undone unless you have a backup.</p>
+            <div className="button-row">
+              <button className="button button--secondary" type="button" onClick={() => setConfirmingDelete(false)}>Keep tree</button>
+              <button className="button button--danger" type="button" disabled={Boolean(busy)} onClick={() => void handleDelete()}>
+                {busy || `Yes, delete Tree ${tree.displayNumber}`}
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
     </section>
   );
 }

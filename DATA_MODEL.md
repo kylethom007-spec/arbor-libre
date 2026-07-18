@@ -16,6 +16,7 @@ sample survey.
 
 - `id`: UUID
 - `name`: human-readable name
+- `nextDisplayNumber`: monotonic counter so deleted friendly numbers are not reused
 - `createdAt`, `updatedAt`: ISO timestamps
 
 ### `trees`
@@ -60,6 +61,9 @@ Quick Capture drafts are stored after the first meaningful interaction. A draft
 may contain processed image blobs so leaving the page cannot discard field work.
 Finalization creates the tree, initial observation, and photos in one database
 transaction, then removes the draft.
+
+Permanent tree deletion removes the tree, its observations, and its photographs
+in one transaction. The site's friendly-number counter never moves backward.
 
 ### `settings`
 

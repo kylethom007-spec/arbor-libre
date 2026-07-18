@@ -79,7 +79,7 @@ export function SettingsPage() {
       </div>
 
       <div className="privacy-card"><h2>Privacy promise</h2><ul><li>No account or analytics</li><li>No background location tracking</li><li>No automatic photo or journal upload</li><li>Maps and ChatGPT open only when you choose</li></ul></div>
-      <p className="version-line">Canopy Ledger · proof-of-concept v0.1.1</p>
+      <p className="version-line">Canopy Ledger · proof-of-concept v0.1.2</p>
     </section>
   );
 }
