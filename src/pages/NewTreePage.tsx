@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ConditionPicker } from '../components/ConditionPicker';
+import { PhotoInputs } from '../components/PhotoInputs';
 import { discardDraft, finalizeDraft, getLatestDraft, saveDraft } from '../data/journal';
 import { useApp } from '../context/AppContext';
 import { createId } from '../lib/ids';
@@ -38,7 +39,6 @@ function hasMeaningfulWork(draft: TreeDraft): boolean {
 export function NewTreePage() {
   const { currentSite } = useApp();
   const navigate = useNavigate();
-  const fileInput = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<TreeDraft | null>(null);
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState('');
@@ -82,7 +82,6 @@ export function NewTreePage() {
       setError(cause instanceof Error ? cause.message : 'The photo could not be processed.');
     } finally {
       setBusy('');
-      if (fileInput.current) fileInput.current.value = '';
     }
   }
 
@@ -131,14 +130,12 @@ export function NewTreePage() {
       <div className="field-card">
         <h2><span className="step-number">1</span> Photograph</h2>
         <p className="field-hint">Start with the whole tree. Add leaf, bark, or problem photos if useful.</p>
-        <input
-          ref={fileInput} className="visually-hidden" id="tree-photo" type="file"
-          accept="image/*" capture="environment" multiple
-          onChange={(event) => void handlePhotos(event.target.files)}
+        <PhotoInputs
+          idPrefix="new-tree"
+          disabled={Boolean(busy) || draft.photos.length >= 6}
+          photoCount={draft.photos.length}
+          onFiles={handlePhotos}
         />
-        <button className="button button--camera button--wide" type="button" onClick={() => fileInput.current?.click()} disabled={Boolean(busy) || draft.photos.length >= 6}>
-          <span aria-hidden="true">▣</span> Take or choose photo
-        </button>
         {draft.photos.length > 0 && <div className="draft-photos">{draft.photos.map((photo) => (
           <DraftPhotoView key={photo.id} photo={photo} onRemove={() => patchDraft({ photos: draft.photos.filter((item) => item.id !== photo.id) })} />
         ))}</div>}

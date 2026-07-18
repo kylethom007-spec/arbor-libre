@@ -1,0 +1,15 @@
+# Canopy Ledger changelog
+
+## 0.1.1 — 2026-07-17
+
+- Fixed Android camera activation by connecting visible labels directly to
+  native file inputs.
+- Separated single-image camera capture from multiple-image gallery selection.
+- Applied the same mobile-safe controls to new-tree and follow-up observations.
+- Added a regression test for the `capture` and `multiple` input attributes.
+- Advanced the offline shell cache so installed phones receive the update.
+
+## 0.1.0 — 2026-07-17
+
+- First field-test release: local IndexedDB journal, photos, GPS, condition,
+  observations, nearby trees, Maps handoff, ChatGPT handoff, and ZIP backup.

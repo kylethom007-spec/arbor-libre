@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useParams } from 'react-router-dom';
 import { ConditionPicker } from '../components/ConditionPicker';
+import { PhotoInputs } from '../components/PhotoInputs';
 import { treeTitle } from '../components/TreeCard';
 import { db } from '../data/db';
 import { addObservation, updateTreeIdentity } from '../data/journal';
@@ -22,7 +23,6 @@ function formatWhen(iso: string): string {
 
 export function TreeDetailPage() {
   const { treeId } = useParams();
-  const observationFile = useRef<HTMLInputElement>(null);
   // `undefined` means the live query is still loading; `null` means it finished
   // and the requested stable tree ID is not present on this device.
   const tree = useLiveQuery(
@@ -66,7 +66,7 @@ export function TreeDetailPage() {
       const selected = Array.from(files).slice(0, Math.max(0, 6 - newPhotos.length));
       setNewPhotos([...newPhotos, ...await Promise.all(selected.map((file) => processPhoto(file, 'other')))]);
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Photo failed.'); }
-    finally { setBusy(''); if (observationFile.current) observationFile.current.value = ''; }
+    finally { setBusy(''); }
   }
 
   async function saveObservation(): Promise<void> {
@@ -156,7 +156,7 @@ export function TreeDetailPage() {
         <label><span className="field-label">What did you notice?</span><textarea rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="New growth, storm damage, insects, watering…" /></label>
         <div className="two-fields">
           <label><span className="field-label">DBH <small>inches, optional</small></span><input type="number" inputMode="decimal" min="0" step="0.1" value={dbh} onChange={(event) => setDbh(event.target.value)} /></label>
-          <div><span className="field-label">Photos <small>optional</small></span><input ref={observationFile} className="visually-hidden" id="observation-photo" type="file" accept="image/*" capture="environment" multiple onChange={(event) => void chooseObservationPhotos(event.target.files)} /><button type="button" className="button button--secondary button--wide" onClick={() => observationFile.current?.click()}>▣ Add photo{newPhotos.length ? ` (${newPhotos.length})` : ''}</button></div>
+          <div><span className="field-label">Photos <small>optional</small></span><PhotoInputs idPrefix="observation" disabled={Boolean(busy) || newPhotos.length >= 6} photoCount={newPhotos.length} onFiles={chooseObservationPhotos} /></div>
         </div>
         <button className="button button--primary button--wide" disabled={Boolean(busy)} onClick={() => void saveObservation()}>{busy || 'Save observation'}</button>
       </div>
