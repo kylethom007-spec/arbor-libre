@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Canopy Ledger tree icon">
+  <rect width="512" height="512" rx="96" fill="#173f2a"/>
+  <circle cx="256" cy="205" r="132" fill="#78a858"/>
+  <circle cx="174" cy="241" r="82" fill="#91bd67"/>
+  <circle cx="337" cy="241" r="82" fill="#5e8f45"/>
+  <path d="M230 216h52l16 214h-84z" fill="#91623e"/>
+  <path d="M252 249l-66-72m76 67l75-81m-72 124l90-21" fill="none" stroke="#91623e" stroke-width="22" stroke-linecap="round"/>
+  <path d="M139 430h234" stroke="#f5f2e9" stroke-width="20" stroke-linecap="round"/>
+</svg>
