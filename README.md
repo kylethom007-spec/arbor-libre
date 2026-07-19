@@ -14,6 +14,8 @@ enhancement.
 - Google Maps receives coordinates only when the user presses a Maps button.
 - ChatGPT receives information only when the user deliberately copies a prompt
   and uploads selected photographs in their own ChatGPT session.
+- Printable Book PDFs and complete backup ZIPs are generated locally and leave
+  the device only through a download the user requests.
 - The journal works offline after the application shell has been cached.
 
 ## Development
@@ -43,7 +45,8 @@ storage or privacy behavior.
 6. Use Ask ChatGPT to copy a privacy-limited prompt. Paste it into the user's
    own chat and upload selected photographs manually; optionally paste the
    useful result back as a dated consultation.
-7. Download the ZIP backup from Settings. It contains complete JSON restore
+7. Download a polished, three-entries-per-page PDF from the **Books** screen.
+8. Download the ZIP backup from Settings. It contains complete JSON restore
    data, readable CSV files, and photographs.
 
 ## Phone notes

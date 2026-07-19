@@ -6,7 +6,7 @@
  * field connection is unavailable. It never reads, copies, or uploads tree data.
  */
 
-const CACHE_NAME = 'arbor-libre-shell-v5';
+const CACHE_NAME = 'arbor-libre-shell-v6';
 
 function scopedUrl(relativePath) {
   return new URL(relativePath, self.registration.scope).toString();

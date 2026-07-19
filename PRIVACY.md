@@ -20,8 +20,8 @@ files but does not receive the journal through application code.
 - An Ask ChatGPT action copies a prompt that omits precise coordinates and opens
   ChatGPT. Arbor Libre does not send the prompt or photographs. The user
   decides what to paste and upload in their own session.
-- A backup is created locally and passed to the browser's download system. The
-  user decides where to store or share it.
+- Backup ZIPs and printable Book PDFs are created locally and passed to the
+  browser's download system. The user decides where to store or share them.
 
 Those external services have their own privacy terms. Leaving Arbor Libre is
 visually and deliberately initiated by the user.
@@ -36,7 +36,8 @@ remaining hidden inside an image.
 ## Limits users should understand
 
 “Local-first” is not the same as an encrypted vault. Anyone with access to the
-unlocked browser profile or an exported ZIP may be able to read the journal.
+unlocked browser profile, an exported ZIP, or a Book PDF may be able to read
+the journal.
 Clearing site data, losing a device, uninstalling a browser, or operating-system
 storage cleanup can remove local records. Users should download private backups
 regularly and store them appropriately.

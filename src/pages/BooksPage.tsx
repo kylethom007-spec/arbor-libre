@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { db } from '../data/db';
 import { createSite, deleteSite, renameSite } from '../data/journal';
+import { createBookPdf, downloadPdf, loadBookPdfData } from '../lib/bookPdf';
 import type { Site } from '../types';
 
 /**
@@ -90,6 +91,18 @@ export function BooksPage() {
     finally { setBusy(''); }
   }
 
+  async function exportBookPdf(site: Site): Promise<void> {
+    setBusy(`Building ${site.name} PDF…`); setError(''); setMessage('');
+    try {
+      const data = await loadBookPdfData(site.id);
+      const result = await createBookPdf(data);
+      downloadPdf(result);
+      setMessage(`${site.name} downloaded as a ${result.pageCount}-page PDF.`);
+    }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'PDF could not be created.'); }
+    finally { setBusy(''); }
+  }
+
   return (
     <section>
       <p className="eyebrow">Your collections</p>
@@ -139,9 +152,12 @@ export function BooksPage() {
                   </div>
                 </div>
               ) : (
-                <div className="book-card__actions">
-                  <button className="button button--secondary" type="button" onClick={() => beginRename(site)}>Rename</button>
-                  <button className="button button--danger-outline" type="button" disabled={sites.length < 2} onClick={() => { setEditingId(undefined); setDeletingId(site.id); }}>Delete</button>
+                <div className="book-card__tools">
+                  <button className="button button--primary button--wide" type="button" disabled={Boolean(busy)} onClick={() => void exportBookPdf(site)}>↓ Download PDF book</button>
+                  <div className="book-card__actions">
+                    <button className="button button--secondary" type="button" onClick={() => beginRename(site)}>Rename</button>
+                    <button className="button button--danger-outline" type="button" disabled={sites.length < 2} onClick={() => { setEditingId(undefined); setDeletingId(site.id); }}>Delete</button>
+                  </div>
                 </div>
               )}
             </article>

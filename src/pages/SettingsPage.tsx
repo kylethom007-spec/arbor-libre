@@ -58,7 +58,7 @@ export function SettingsPage() {
       </div>
 
       <div className="privacy-card"><h2>Privacy promise</h2><ul><li>No account or analytics</li><li>No background location tracking</li><li>No automatic photo or book upload</li><li>Maps and ChatGPT open only when you choose</li></ul></div>
-      <p className="version-line">Arbor Libre · proof-of-concept v0.2.0</p>
+      <p className="version-line">Arbor Libre · proof-of-concept v0.3.0</p>
     </section>
   );
 }

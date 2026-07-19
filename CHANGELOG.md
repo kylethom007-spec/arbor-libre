@@ -1,5 +1,15 @@
 # Arbor Libre changelog
 
+## 0.3.0 — 2026-07-19
+
+- Added a polished, human-readable PDF download for each individual Book.
+- Added a summary cover with Good, Monitor, and Problem counts.
+- Printed three tree entries per page with photographs, dates, species,
+  condition, DBH, location, observation count, and latest notes.
+- Used stored thumbnails in reports to limit PDF size and phone memory use.
+- Kept the complete multi-Book ZIP backup and restore format unchanged.
+- Loaded the PDF engine only when requested and advanced the offline cache.
+
 ## 0.2.0 — 2026-07-19
 
 - Renamed the user-facing product to Arbor Libre.

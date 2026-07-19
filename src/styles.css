@@ -168,7 +168,8 @@ label + label { margin-top: 14px; }
 .book-card__body strong { overflow: hidden; font-size: 1.2rem; text-overflow: ellipsis; white-space: nowrap; }
 .book-card__body small { color: var(--muted); line-height: 1.35; }
 .book-card__arrow { color: #6d796f; font-size: 2rem; }
-.book-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 14px; }
+.book-card__tools { display: grid; gap: 8px; padding: 0 14px 14px; }
+.book-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .book-card__panel { padding: 14px; border-top: 1px solid var(--line); }
 .book-card__panel label { margin: 0 0 10px; }
 .privacy-card { color: #dfece1; background: var(--forest); }.privacy-card h2 { color: white; }.privacy-card ul { padding-left: 22px; line-height: 1.8; }

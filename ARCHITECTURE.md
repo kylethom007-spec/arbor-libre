@@ -20,7 +20,7 @@ multi-tenant database or asking users to trust a new account system.
 
 - `src/data`: IndexedDB schema and transactional journal operations.
 - `src/lib`: browser-facing utilities for images, GPS, maps, backups, and AI
-  handoff prompts.
+  handoff prompts, plus printable Book reports.
 - `src/components`: reusable fat-thumb field controls.
 - `src/pages`: complete screens and user workflows.
 - `public/sw.js`: application-shell caching only. It never accesses journal data.
@@ -56,3 +56,12 @@ Android/Chrome is the primary field target. Essential features use broadly
 available standards: IndexedDB, file inputs, Geolocation, service workers, and
 downloadable blobs. Optional conveniences such as custom installation prompts
 and file sharing use feature detection and always retain a manual fallback.
+
+## Human reports versus recovery backups
+
+The ZIP backup remains the complete machine-readable recovery format for every
+Book on a device. A Book PDF is a separate human-readable snapshot: it contains
+a summary cover and three tree entries per page. PDF pages use the existing
+420-pixel thumbnails instead of full photographs so a large Book can be created
+without unnecessarily decoding or duplicating multi-megabyte images. The PDF
+engine is loaded only after the user requests a report.
