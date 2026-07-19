@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db, ensureDefaultSite } from './db';
-import { createSite, deleteSite, deleteTree, finalizeDraft, updateTreeIdentity } from './journal';
+import { createSite, deleteSite, deleteTree, finalizeDraft, renameSite, updateTreeIdentity } from './journal';
 import { createId } from '../lib/ids';
 import type { TreeDraft } from '../types';
 
@@ -58,7 +58,7 @@ describe('living journal transactions', () => {
     expect(secondTree.displayNumber).toBe(2);
   });
 
-  it('deletes an inventory and all owned data, then selects a remaining inventory', async () => {
+  it('deletes a book and all owned data, then selects a remaining book', async () => {
     const firstSite = await ensureDefaultSite();
     const doomedSite = await createSite('Duplicate site');
     const now = new Date().toISOString();
@@ -79,9 +79,30 @@ describe('living journal transactions', () => {
     expect(await db.drafts.where('siteId').equals(doomedSite.id).count()).toBe(0);
   });
 
-  it('refuses to delete the final inventory', async () => {
+  it('refuses to delete the final book', async () => {
     const onlySite = await ensureDefaultSite();
-    await expect(deleteSite(onlySite.id)).rejects.toThrow('Create another inventory');
+    await expect(deleteSite(onlySite.id)).rejects.toThrow('Create another book');
     expect(await db.sites.get(onlySite.id)).toBeDefined();
+  });
+
+  it('keeps the open book selected when a different book is deleted', async () => {
+    const openBook = await ensureDefaultSite();
+    const deletedBook = await createSite('Temporary survey');
+    await db.settings.put({ key: 'current-site-id', value: openBook.id });
+
+    const selectedAfterDelete = await deleteSite(deletedBook.id);
+    expect(selectedAfterDelete.id).toBe(openBook.id);
+    expect((await db.settings.get('current-site-id'))?.value).toBe(openBook.id);
+  });
+
+  it('renames books and blocks confusing duplicate names', async () => {
+    const first = await ensureDefaultSite();
+    const second = await createSite('Baylor');
+    await expect(createSite('  baylor  ')).rejects.toThrow('already exists');
+    await expect(renameSite(first.id, 'BAYLOR')).rejects.toThrow('already exists');
+
+    const renamed = await renameSite(second.id, 'Baylor Campus');
+    expect(renamed.name).toBe('Baylor Campus');
+    expect((await db.sites.get(second.id))?.name).toBe('Baylor Campus');
   });
 });

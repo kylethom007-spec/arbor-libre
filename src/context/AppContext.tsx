@@ -12,7 +12,7 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-/** Hold the active inventory in one place so every screen agrees on its scope. */
+/** Hold the active book in one place so every screen agrees on its scope. */
 export function AppProvider({ children }: { children: ReactNode }) {
   const [currentSite, setCurrentSite] = useState<Site | null>(null);
   const [sites, setSites] = useState<Site[]>([]);

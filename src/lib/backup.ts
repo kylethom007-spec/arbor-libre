@@ -11,7 +11,9 @@ interface PhotoManifest extends Omit<TreePhoto, 'blob' | 'thumbnailBlob'> {
 }
 
 interface BackupManifest {
-  product: 'Canopy Ledger';
+  // Accept the original product name forever so field backups made before the
+  // Arbor Libre rename remain restorable.
+  product: 'Canopy Ledger' | 'Arbor Libre';
   version: number;
   exportedAt: string;
   sites: Site[];
@@ -77,7 +79,7 @@ export async function createBackup(): Promise<{ blob: Blob; filename: string }> 
 
   const exportedAt = new Date().toISOString();
   const manifest: BackupManifest = {
-    product: 'Canopy Ledger',
+    product: 'Arbor Libre',
     version: BACKUP_VERSION,
     exportedAt,
     sites,
@@ -90,13 +92,13 @@ export async function createBackup(): Promise<{ blob: Blob; filename: string }> 
   zip.file('observations.csv', observationCsv(observations));
   zip.file(
     'README.txt',
-    'Canopy Ledger backup\n\nKeep this ZIP private: it can contain precise tree coordinates and photographs.\nUse Settings > Restore backup inside Canopy Ledger to restore the complete journal.\n',
+    'Arbor Libre backup\n\nKeep this ZIP private: it can contain precise tree coordinates and photographs.\nUse Settings > Restore backup inside Arbor Libre to restore the complete collection.\n',
   );
 
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
   await setLastBackupAt(exportedAt);
   const date = exportedAt.slice(0, 10);
-  return { blob, filename: `canopy-ledger-backup-${date}.zip` };
+  return { blob, filename: `arbor-libre-backup-${date}.zip` };
 }
 
 /** Use an object URL only long enough to hand the generated file to the browser. */
@@ -114,8 +116,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
 function assertManifest(value: unknown): asserts value is BackupManifest {
   if (!value || typeof value !== 'object') throw new Error('The backup manifest is missing.');
   const candidate = value as Partial<BackupManifest>;
-  if (candidate.product !== 'Canopy Ledger' || candidate.version !== BACKUP_VERSION) {
-    throw new Error('This is not a supported Canopy Ledger backup.');
+  if (!['Canopy Ledger', 'Arbor Libre'].includes(candidate.product ?? '') || candidate.version !== BACKUP_VERSION) {
+    throw new Error('This is not a supported Arbor Libre backup.');
   }
   if (!Array.isArray(candidate.sites) || !Array.isArray(candidate.trees) ||
       !Array.isArray(candidate.observations) || !Array.isArray(candidate.photos)) {

@@ -1,4 +1,4 @@
-import { CURRENT_SITE_KEY, db, setCurrentSiteId } from './db';
+import { CURRENT_SITE_KEY, db } from './db';
 import { createId } from '../lib/ids';
 import type {
   AddObservationInput,
@@ -12,28 +12,54 @@ import type {
 
 export async function createSite(name: string): Promise<Site> {
   const cleanName = name.trim();
-  if (!cleanName) throw new Error('A site needs a name.');
+  if (!cleanName) throw new Error('A book needs a name.');
 
   const now = new Date().toISOString();
   const site: Site = {
     id: createId(), name: cleanName, nextDisplayNumber: 1,
     createdAt: now, updatedAt: now,
   };
-  await db.sites.add(site);
-  await setCurrentSiteId(site.id);
-  return site;
+  return db.transaction('rw', [db.sites, db.settings], async () => {
+    const duplicate = (await db.sites.toArray()).some(
+      (candidate) => candidate.name.toLocaleLowerCase() === cleanName.toLocaleLowerCase(),
+    );
+    if (duplicate) throw new Error('A book with that name already exists.');
+    await db.sites.add(site);
+    await db.settings.put({ key: CURRENT_SITE_KEY, value: site.id });
+    return site;
+  });
+}
+
+/** Rename the human-facing book without changing any stable record IDs. */
+export async function renameSite(siteId: string, name: string): Promise<Site> {
+  const cleanName = name.trim();
+  if (!cleanName) throw new Error('A book needs a name.');
+
+  return db.transaction('rw', db.sites, async () => {
+    const site = await db.sites.get(siteId);
+    if (!site) throw new Error('That book no longer exists.');
+    const duplicate = (await db.sites.toArray()).some(
+      (candidate) => candidate.id !== siteId &&
+        candidate.name.toLocaleLowerCase() === cleanName.toLocaleLowerCase(),
+    );
+    if (duplicate) throw new Error('A book with that name already exists.');
+
+    const renamed = { ...site, name: cleanName, updatedAt: new Date().toISOString() };
+    await db.sites.put(renamed);
+    return renamed;
+  });
 }
 
 /**
- * Permanently remove one inventory and every record that belongs to it.
+ * Permanently remove one book and every record that belongs to it.
  *
- * WHY TRANSACTION: An inventory owns trees, observations, photographs, and
- * unfinished drafts. Deleting only the inventory row would strand invisible
- * data in IndexedDB. The active-inventory setting changes in the same commit,
- * so every screen immediately has a valid replacement inventory.
+ * WHY TRANSACTION: A book owns trees, observations, photographs, and unfinished
+ * drafts. Deleting only the book row would strand invisible data in IndexedDB.
+ * The active-book setting changes in the same commit, so every screen always
+ * has a valid selection.
  *
  * WHY KEEP ONE: The rest of the app deliberately assumes there is always one
- * usable inventory. Requiring the user to create another before deleting the
+ * usable book. Requiring the user to create another before deleting the
  * last one keeps that contract simple and prevents an empty/broken shell.
  */
 export async function deleteSite(siteId: string): Promise<Site> {
@@ -42,13 +68,23 @@ export async function deleteSite(siteId: string): Promise<Site> {
     [db.sites, db.trees, db.observations, db.photos, db.drafts, db.settings],
     async () => {
       const site = await db.sites.get(siteId);
-      if (!site) throw new Error('That inventory no longer exists.');
+      if (!site) throw new Error('That book no longer exists.');
 
       const allSites = await db.sites.orderBy('createdAt').toArray();
-      const replacement = allSites.find((candidate) => candidate.id !== siteId);
-      if (!replacement) {
-        throw new Error('Create another inventory before deleting the last one.');
+      const remainingSites = allSites.filter((candidate) => candidate.id !== siteId);
+      if (!remainingSites.length) {
+        throw new Error('Create another book before deleting the last one.');
       }
+
+      // Deleting an unopened book must not unexpectedly change the book the
+      // user is working in. Fall back to the oldest remaining book only when
+      // the active book itself is deleted or the saved pointer is invalid.
+      const currentSetting = await db.settings.get(CURRENT_SITE_KEY);
+      const currentSiteId = typeof currentSetting?.value === 'string'
+        ? currentSetting.value
+        : undefined;
+      const nextCurrentSite = remainingSites.find((candidate) => candidate.id === currentSiteId)
+        ?? remainingSites[0];
 
       const trees = await db.trees.where('siteId').equals(siteId).toArray();
       const treeIds = trees.map((tree) => tree.id);
@@ -60,9 +96,9 @@ export async function deleteSite(siteId: string): Promise<Site> {
       await db.drafts.where('siteId').equals(siteId).delete();
       await db.trees.where('siteId').equals(siteId).delete();
       await db.sites.delete(siteId);
-      await db.settings.put({ key: CURRENT_SITE_KEY, value: replacement.id });
+      await db.settings.put({ key: CURRENT_SITE_KEY, value: nextCurrentSite.id });
 
-      return replacement;
+      return nextCurrentSite;
     },
   );
 }

@@ -1,6 +1,6 @@
 {
-  "name": "Canopy Ledger",
-  "short_name": "Canopy",
+  "name": "Arbor Libre",
+  "short_name": "Arbor Libre",
   "description": "A private, local-first field journal for living tree records.",
   "start_url": "./#/",
   "scope": "./",

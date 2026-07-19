@@ -1,15 +1,15 @@
-# Canopy Ledger privacy model
+# Arbor Libre privacy model
 
 This statement describes the proof-of-concept as shipped. It must be reviewed
 if hosting, analytics, AI, or synchronization behavior changes.
 
 ## What the app stores
 
-Canopy Ledger stores sites, tree records, observations, photographs, optional
+Arbor Libre stores books, tree records, observations, photographs, optional
 GPS coordinates, and unfinished drafts in IndexedDB inside the current browser
 profile. It also caches the static application interface for offline use.
 
-There is no Canopy Ledger account, server database, analytics script,
+There is no Arbor Libre account, server database, analytics script,
 advertising identifier, or background location process. Kiowa serves the app
 files but does not receive the journal through application code.
 
@@ -18,12 +18,12 @@ files but does not receive the journal through application code.
 - A Google Maps, satellite, or walking link contains the chosen tree's
   coordinates. Google receives that link only after the user taps it.
 - An Ask ChatGPT action copies a prompt that omits precise coordinates and opens
-  ChatGPT. Canopy Ledger does not send the prompt or photographs. The user
+  ChatGPT. Arbor Libre does not send the prompt or photographs. The user
   decides what to paste and upload in their own session.
 - A backup is created locally and passed to the browser's download system. The
   user decides where to store or share it.
 
-Those external services have their own privacy terms. Leaving Canopy Ledger is
+Those external services have their own privacy terms. Leaving Arbor Libre is
 visually and deliberately initiated by the user.
 
 ## Photograph handling

@@ -1,4 +1,4 @@
-# Canopy Ledger data model
+# Arbor Libre data model
 
 ## Design principle: a tree is stable; observations accumulate
 
@@ -9,10 +9,11 @@ that caused it.
 
 ## Object stores
 
-### `sites`
+### `sites` (shown as Books)
 
-A site separates unrelated inventories such as a work property and an SMU
-sample survey.
+A book separates unrelated collections such as a work property and a campus
+survey. The internal `sites` name remains stable to avoid a needless database
+migration.
 
 - `id`: UUID
 - `name`: human-readable name

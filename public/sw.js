@@ -1,12 +1,12 @@
 /*
- * Canopy Ledger service worker
+ * Arbor Libre service worker
  * ----------------------------
  * WHY: The journal database already lives in IndexedDB. This worker caches only
  * the application shell and assets so the interface can open when Kiowa or the
  * field connection is unavailable. It never reads, copies, or uploads tree data.
  */
 
-const CACHE_NAME = 'canopy-ledger-shell-v4';
+const CACHE_NAME = 'arbor-libre-shell-v5';
 
 function scopedUrl(relativePath) {
   return new URL(relativePath, self.registration.scope).toString();

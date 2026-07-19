@@ -54,7 +54,7 @@ export function TreeDetailPage() {
     return <p className="center-message">Loading tree…</p>;
   }
   if (tree === null) {
-    return <section className="empty-state"><h1>Tree not found</h1><Link className="button button--primary" to="/">Back to journal</Link></section>;
+    return <section className="empty-state"><h1>Tree not found</h1><Link className="button button--primary" to="/">Back to entries</Link></section>;
   }
 
   const currentTree = tree;
@@ -104,7 +104,7 @@ export function TreeDetailPage() {
       await copyText(buildConsultationPrompt(currentTree, purpose));
       setMessage('Prompt copied. In ChatGPT, paste it and upload the useful tree photos yourself.');
       // PRIVACY: This is a plain link, not an API integration. No journal data or
-      // photo is transmitted by Canopy Ledger; the user chooses what to paste/upload.
+      // photo is transmitted by Arbor Libre; the user chooses what to paste/upload.
       window.open('https://chatgpt.com/', '_blank', 'noopener,noreferrer');
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Prompt copy failed.'); }
   }
@@ -132,7 +132,7 @@ export function TreeDetailPage() {
 
   return (
     <section>
-      <Link className="back-link" to="/">‹ Journal</Link>
+      <Link className="back-link" to="/">‹ Entries</Link>
       <div className="tree-hero">
         {photos[0] ? <StoredPhoto photo={photos[0]} /> : <div className="tree-hero__placeholder">♧</div>}
         <div className="tree-hero__overlay">
@@ -146,7 +146,7 @@ export function TreeDetailPage() {
 
       <div className="facts-grid">
         <div><span>Identity</span><strong>{tree.commonName || tree.scientificName || 'Unknown'}</strong><small>{tree.identificationStatus}</small></div>
-        <div><span>Last updated</span><strong>{new Date(tree.updatedAt).toLocaleDateString()}</strong><small>{orderedObservations.length} entries</small></div>
+        <div><span>Last updated</span><strong>{new Date(tree.updatedAt).toLocaleDateString()}</strong><small>{orderedObservations.length} {orderedObservations.length === 1 ? 'observation' : 'observations'}</small></div>
         {tree.dbhInches !== undefined && <div><span>DBH</span><strong>{tree.dbhInches} in</strong><small>diameter at 4.5 ft</small></div>}
         <div><span>Location</span><strong>{tree.latitude === undefined ? 'Not saved' : `±${Math.round(tree.locationAccuracyMeters ?? 0)} m`}</strong><small>{tree.locationNote || 'GPS point'}</small></div>
       </div>

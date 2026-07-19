@@ -1,6 +1,6 @@
-# Canopy Ledger
+# Arbor Libre
 
-Canopy Ledger is a private, local-first progressive web app for creating a
+Arbor Libre is a private, local-first progressive web app for creating a
 living record of physical trees. It is designed for real field use on
 Android/Chrome first, with iPhone/Safari compatibility through progressive
 enhancement.
@@ -33,13 +33,13 @@ storage or privacy behavior.
 
 1. Open the app on the final HTTPS address and install it from Chrome's
    **Install app** / **Add to Home screen** command.
-2. Create a site such as `SMU sample` in Settings.
+2. Create a book such as `Baylor` from the **Books** screen.
 3. Press **Add tree**, take a whole-tree photo, capture GPS, select Good,
    Monitor, or Problem, and save. An unknown identity is valid.
 4. Reopen the tree and add a dated observation. The original entry remains in
    its timeline.
-5. Use Nearby while standing close to a saved tree, or open its opt-in Google
-   Maps, satellite, or walking link.
+5. Open its opt-in Google Maps, satellite, or walking link when location is
+   useful.
 6. Use Ask ChatGPT to copy a privacy-limited prompt. Paste it into the user's
    own chat and upload selected photographs manually; optionally paste the
    useful result back as a dated consultation.

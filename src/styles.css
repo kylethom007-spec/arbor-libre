@@ -1,5 +1,5 @@
 /*
- * Canopy Ledger field UI
+ * Arbor Libre field UI
  *
  * DESIGN RULE: controls are at least 56px tall, text is never hidden behind
  * mystery icons, and contrast remains readable in outdoor glare. The palette is
@@ -55,6 +55,7 @@ p { line-height: 1.55; }
 .eyebrow { display: block; margin: 0 0 4px; color: var(--moss); font-size: .72rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
 .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .page-heading h1 { margin: 0; }
+.page-intro { margin: -2px 0 18px; color: var(--muted); }
 .back-link { min-height: 44px; display: inline-flex; align-items: center; margin: -8px 0 18px; color: var(--forest); font-weight: 800; text-decoration: none; }
 .section-heading { margin: 30px 0 12px; }
 .center-message { padding: 48px 18px; color: var(--muted); text-align: center; }
@@ -156,8 +157,20 @@ label + label { margin-top: 14px; }
 .empty-panel strong { color: #26362b; }
 
 .inline-form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; margin-top: 14px; }.inline-form label { margin: 0; }
-.inventory-delete { display: grid; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-.inventory-delete small { color: var(--muted); }
+.new-book-card { display: grid; gap: 12px; }.new-book-card label { margin: 0; }
+.book-list { display: grid; gap: 14px; }
+.book-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+.book-card--current { border: 3px solid var(--moss); }
+.book-card__open { width: 100%; min-height: 112px; display: grid; grid-template-columns: 52px 1fr 20px; align-items: center; gap: 12px; padding: 16px; border: 0; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.book-card__open:active { background: #eef3ea; }
+.book-card__icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; color: var(--forest); background: #e2ebdf; font-size: 2rem; }
+.book-card__body { min-width: 0; display: grid; gap: 3px; }
+.book-card__body strong { overflow: hidden; font-size: 1.2rem; text-overflow: ellipsis; white-space: nowrap; }
+.book-card__body small { color: var(--muted); line-height: 1.35; }
+.book-card__arrow { color: #6d796f; font-size: 2rem; }
+.book-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 14px; }
+.book-card__panel { padding: 14px; border-top: 1px solid var(--line); }
+.book-card__panel label { margin: 0 0 10px; }
 .privacy-card { color: #dfece1; background: var(--forest); }.privacy-card h2 { color: white; }.privacy-card ul { padding-left: 22px; line-height: 1.8; }
 .version-line { color: var(--muted); text-align: center; font-size: .82rem; }
 .danger-zone { margin-top: 34px; padding: 18px; border: 2px solid #d6a6a0; border-radius: 18px; background: #fff8f6; }

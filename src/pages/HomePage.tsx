@@ -27,8 +27,8 @@ export function HomePage() {
     return (
       <section className="empty-state">
         <div className="empty-state__tree" aria-hidden="true">♧</div>
-        <p className="eyebrow">Private on this device</p>
-        <h1>Start a living tree journal</h1>
+        <p className="eyebrow">{currentSite?.name ?? 'Current book'}</p>
+        <h1>Add this book’s first tree</h1>
         <p>Photograph a tree, mark its location and condition, then return over time to add observations.</p>
         <Link className="button button--primary button--wide" to="/new">＋ Add your first tree</Link>
         <p className="privacy-line">No account · No tracking · Works offline after first visit</p>
@@ -39,7 +39,7 @@ export function HomePage() {
   return (
     <section>
       <div className="page-heading">
-        <div><p className="eyebrow">Living inventory</p><h1>{trees.length} {trees.length === 1 ? 'tree' : 'trees'}</h1></div>
+        <div><p className="eyebrow">Tree entries</p><h1>{trees.length} {trees.length === 1 ? 'tree entry' : 'tree entries'}</h1></div>
         <Link className="button button--primary" to="/new">＋ Add</Link>
       </div>
       <label className="search-field">

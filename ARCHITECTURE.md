@@ -1,4 +1,4 @@
-# Canopy Ledger architecture
+# Arbor Libre architecture
 
 This document explains *why* the application is shaped this way. Source files
 also contain `WHY`, `PRIVACY`, and `COMPATIBILITY` comments beside decisions that
@@ -7,7 +7,7 @@ would otherwise look arbitrary six months from now.
 ## One app, three deliberate boundaries
 
 1. **Kiowa serves static application files.** It does not receive tree records.
-2. **The browser owns the journal.** IndexedDB stores sites, trees,
+2. **The browser owns the books.** IndexedDB stores sites (shown as books), trees,
    observations, drafts, and photographs on the user's device.
 3. **External services open only after a user action.** Maps and ChatGPT are
    ordinary outbound links, not embedded trackers or background integrations.

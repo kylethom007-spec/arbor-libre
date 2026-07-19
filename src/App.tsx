@@ -1,8 +1,8 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { AppProvider } from './context/AppContext';
+import { BooksPage } from './pages/BooksPage';
 import { HomePage } from './pages/HomePage';
-import { NearbyPage } from './pages/NearbyPage';
 import { NewTreePage } from './pages/NewTreePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TreeDetailPage } from './pages/TreeDetailPage';
@@ -16,7 +16,7 @@ export default function App() {
           <Route element={<AppShell />}>
             <Route index element={<HomePage />} />
             <Route path="new" element={<NewTreePage />} />
-            <Route path="nearby" element={<NearbyPage />} />
+            <Route path="books" element={<BooksPage />} />
             <Route path="tree/:treeId" element={<TreeDetailPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<HomePage />} />

@@ -1,5 +1,5 @@
 /**
- * Shared data contracts for Canopy Ledger.
+ * Shared data contracts for Arbor Libre.
  *
  * WHY: The browser database, backup format, and React screens all use these
  * shapes. Keeping them in one file makes a schema change visible instead of

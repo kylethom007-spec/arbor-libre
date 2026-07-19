@@ -1,4 +1,16 @@
-# Canopy Ledger changelog
+# Arbor Libre changelog
+
+## 0.2.0 — 2026-07-19
+
+- Renamed the user-facing product to Arbor Libre.
+- Replaced Nearby in the primary navigation with a first-class Books screen.
+- Changed the main navigation to Entries, Add tree, and Books.
+- Added book creation, selection, renaming, tree counts, and safe deletion.
+- Prevented duplicate book names that differ only by capitalization or spaces.
+- Moved book management out of Settings and clarified observations versus tree
+  entries throughout the interface.
+- Kept older Canopy Ledger backup files compatible with Arbor Libre restore.
+- Advanced the offline application cache for installed-phone updates.
 
 ## 0.1.3 — 2026-07-18
 

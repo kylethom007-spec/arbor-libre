@@ -10,7 +10,7 @@ import type {
 import { createId } from '../lib/ids';
 
 /**
- * The single browser database for Canopy Ledger.
+ * The single browser database for Arbor Libre.
  *
  * WHY DEXIE: IndexedDB is the correct browser-native storage engine, but its raw
  * event API makes transactions and schema upgrades noisy. Dexie is a thin,
@@ -47,9 +47,9 @@ export class CanopyDatabase extends Dexie {
 
 export const db = new CanopyDatabase();
 
-// Exported for the inventory-delete transaction. Keeping the selected-site
-// pointer in the same transaction as the deletion prevents Settings from ever
-// pointing at an inventory that no longer exists.
+// Exported for the book-delete transaction. Keeping the selected-site
+// pointer in the same transaction as the deletion prevents the interface from
+// pointing at a book that no longer exists.
 export const CURRENT_SITE_KEY = 'current-site-id';
 const LAST_BACKUP_KEY = 'last-backup-at';
 
