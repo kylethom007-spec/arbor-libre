@@ -81,8 +81,38 @@ storage or privacy behavior.
   not erase field input.
 - `Good`, `Monitor`, and `Problem` are observations, not formal risk ratings.
 
-## Build Week provenance
+## How Codex and GPT-5.6 were used
 
-This project was created during OpenAI Build Week with Codex and GPT-5.6. Its
-source, architecture notes, data model, tests, and commit history document the
-decisions made during the build.
+Arbor Libre was created during OpenAI Build Week through an iterative,
+human-in-the-loop collaboration between Kyle Thomas, Codex, and GPT-5.6.
+
+Kyle brought more than 20 years of green-industry experience, the real field
+problem, product decisions, and testing on Android at Baylor University and at
+work. GPT-5.6 helped reason through the product scope and privacy model: a
+fat-thumb-friendly tree catalog and condition audit that stores its records on
+the user's device instead of quietly building a tracking service.
+
+Codex worked directly in the shared codebase to:
+
+- design and implement the React/TypeScript progressive web app;
+- build the IndexedDB schema for books, trees, observations, photographs, and
+  restorable drafts;
+- implement explicit camera and one-shot GPS workflows without background
+  tracking;
+- add the offline service worker and installable PWA shell;
+- create complete ZIP backup/restore plus human-readable CSV exports;
+- generate polished, three-tree-per-page PDF books entirely in the browser;
+- write and run automated tests for storage, backup, location, and core field
+  behavior; and
+- debug real-device problems, prepare versioned releases, and verify production
+  builds before deployment.
+
+The application changed in response to field use rather than a fixed generated
+specification. Camera activation was repaired after Android testing; deletion
+gained confirmation safeguards; multiple inventories became **Books**; the
+navigation language changed from **Journal** to **Entries**; and the nearby-tree
+screen was replaced when it proved less valuable than fast book switching.
+
+The source, architecture notes, data model, tests, and commit history preserve
+that reasoning and show how Codex and GPT-5.6 helped turn domain experience into
+a working field tool.
