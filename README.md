@@ -84,7 +84,7 @@ storage or privacy behavior.
 ## How Codex and GPT-5.6 were used
 
 Arbor Libre was created during OpenAI Build Week through an iterative,
-human-in-the-loop collaboration between Kyle Thomas, Codex, and GPT-5.6.
+human-in-the-loop collaboration between Kyle Thomson, Codex, and GPT-5.6.
 
 Kyle brought more than 20 years of green-industry experience, the real field
 problem, product decisions, and testing on Android at Baylor University and at
